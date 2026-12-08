@@ -1,55 +1,133 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-PT" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <title>Monitor — Regulariza e Mercado MZ</title>
 <style>
-:root { --fg:#1f1e1c; --muted:#6b6862; --bg:#faf9f5; --panel:#fff; --line:#e6e3da; --ok:#2f7d4a; --bad:#b3261e; --warn:#a15c00; --bar:#2f6f73; }
-@media (prefers-color-scheme: dark) { :root { --fg:#ecebe6; --muted:#a3a097; --bg:#1c1b19; --panel:#262522; --line:#3a3833; --ok:#6cc48a; --bad:#f2827a; --warn:#e3a554; --bar:#6fb3b7; } }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; display:flex; flex-direction:column; gap:32px; }
-h1 { font:400 30px/1.2 Georgia, "Times New Roman", serif; margin:0; }
-h2 { font-size:19px; margin:0 0 10px; } h3 { font-size:15px; margin:0 0 10px; }
-.lead { color:var(--muted); margin:6px 0 0; max-width:70ch; } .muted { color:var(--muted); font-size:13px; }
-.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
-.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-top:12px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; min-width:0; }
-.tile .lbl { color:var(--muted); font-size:13px; } .tile .num { display:block; font:400 30px/1.2 Georgia, serif; margin-top:4px; font-variant-numeric:tabular-nums; }
-.tile .note { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
-.tablewrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-size:12px; font-weight:600; }
-.n { text-align:right; } .ok { color:var(--ok); font-weight:600; } .bad { color:var(--bad); font-weight:600; } .warn { color:var(--warn); }
-.site-head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; } .site-head a { color:var(--muted); font-size:13px; }
-svg.bars { width:100%; height:auto; display:block; } svg.bars rect { fill:var(--bar); }
-svg.bars .lab { fill:var(--muted); font-size:13px; } svg.bars .val { fill:var(--fg); font-size:13px; }
-svg.bars g:hover rect { opacity:.8; }
-.tip { position:fixed; pointer-events:none; background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:13px; box-shadow:0 4px 14px rgba(0,0,0,.15); display:none; z-index:10; }
-th.sortable { cursor:pointer; user-select:none; } th.sortable:hover { color:var(--fg); }
-th.sortable::after { content:" ↕"; opacity:.4; } th[data-dir="asc"]::after { content:" ↑"; opacity:1; } th[data-dir="desc"]::after { content:" ↓"; opacity:1; }
-.search { width:100%; max-width:320px; padding:6px 10px; margin:0 0 10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); font:inherit; }
+:root{--gap:16px;--radius:10px;--fs:16px}
+html[data-theme=light],html:not([data-theme]){--fg:#1f1e1c;--muted:#5f5c56;--bg:#faf9f5;--panel:#fff;--line:#dcd8cd;--ok:#1e6b3a;--bad:#a4161a;--warn:#8a4b00;--link:#1d5b8f;--focus:#1d5b8f;--s0:#2f6f73;--s1:#b5651d;--s2:#5b5f97}
+html[data-theme=auto]{--fg:#1f1e1c;--muted:#5f5c56;--bg:#faf9f5;--panel:#fff;--line:#dcd8cd;--ok:#1e6b3a;--bad:#a4161a;--warn:#8a4b00;--link:#1d5b8f;--focus:#1d5b8f;--s0:#2f6f73;--s1:#b5651d;--s2:#5b5f97}
+html[data-theme=dark]{--fg:#ecebe6;--muted:#b3afa6;--bg:#181715;--panel:#24231f;--line:#3d3b35;--ok:#7bd69a;--bad:#ff8a80;--warn:#f0b35a;--link:#8cc4ff;--focus:#8cc4ff;--s0:#6fb3b7;--s1:#e3a06a;--s2:#a7abe0}
+@media (prefers-color-scheme:dark){html[data-theme=auto]{--fg:#ecebe6;--muted:#b3afa6;--bg:#181715;--panel:#24231f;--line:#3d3b35;--ok:#7bd69a;--bad:#ff8a80;--warn:#f0b35a;--link:#8cc4ff;--focus:#8cc4ff;--s0:#6fb3b7;--s1:#e3a06a;--s2:#a7abe0}}
+html[data-theme=contrast]{--fg:#000;--muted:#000;--bg:#fff;--panel:#fff;--line:#000;--ok:#005a00;--bad:#b00000;--warn:#6b3a00;--link:#0000c8;--focus:#c80000;--s0:#000;--s1:#0000c8;--s2:#6b3a00}
+html[data-palette=cb]{--s0:#0072b2;--s1:#e69f00;--s2:#009e73;--ok:#0072b2;--bad:#d55e00;--warn:#8a6d00}
+html[data-theme=dark][data-palette=cb]{--s0:#56b4e9;--s1:#e69f00;--s2:#2fd4a0;--ok:#56b4e9;--bad:#ff9d5c;--warn:#f0e442}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--panel);color:var(--fg);padding:10px 14px;z-index:40}
+.skip:focus{left:8px;top:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.bar nav{display:flex;flex-wrap:wrap;gap:2px}
+.bar nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--fg);min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover,.bar nav a[aria-current=true]{background:var(--panel);box-shadow:inset 0 -3px 0 var(--s0)}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.controls label{font-size:.85rem;color:var(--muted)}
+.controls select,.controls button{font:inherit;font-size:.9rem;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);cursor:pointer}
+.controls button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--s0);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:40px}
+main:focus{outline:none}
+h1{font:400 2rem/1.2 Georgia,"Times New Roman",serif;margin:0}
+h2{font-size:1.3rem;margin:0 0 12px} h3{font-size:1rem;margin:0 0 12px} h4{font-size:.95rem;margin:0 0 8px}
+.small{font-size:.85rem;font-weight:400}
+.lead{margin:8px 0 0;font-size:1.05rem} .muted{color:var(--muted);font-size:.9rem}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.alert{border:2px solid var(--bad);border-radius:var(--radius);padding:16px 20px;background:var(--panel);margin-top:16px}
+.alert h2{color:var(--bad);margin:0 0 8px}
+.badge{display:inline-flex;gap:4px;align-items:center;font-weight:600;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.badge.ok{color:var(--ok)} .badge.bad{color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.tile .lbl{color:var(--muted);font-size:.85rem}
+.tile .num{display:block;font:400 1.9rem/1.2 Georgia,serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .note{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.8rem;font-weight:600}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:28px}
+th button:focus-visible{outline:3px solid var(--focus)}
+th[aria-sort=ascending] button::after{content:"↑"} th[aria-sort=descending] button::after{content:"↓"} th:not([aria-sort]) button::after{content:"↕";opacity:.4}
+.n{text-align:right}
+.hbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hbar{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:8px;align-items:center;padding:2px 4px;border-radius:6px}
+.hbar:hover,.hbar:focus{background:var(--bg)}
+.hbar-label{font-size:.85rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar-track{height:20px;display:block}
+.hbar-fill{display:block;height:100%;border-radius:4px}
+.hbar-val{font-size:.85rem;font-variant-numeric:tabular-nums}
+.s0{background:var(--s0)} .s1{background:var(--s1)} .s2{background:var(--s2)}
+html[data-theme=contrast] .s1{background:repeating-linear-gradient(45deg,var(--s1) 0 4px,#fff 4px 6px)}
+html[data-theme=contrast] .s2{background:repeating-linear-gradient(-45deg,var(--s2) 0 4px,#fff 4px 6px)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line)}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;border-radius:3px 3px 0 0}
+.col:hover,.col:focus{background:var(--bg)}
+.col-fill{display:block;width:100%;min-height:1px;border-radius:3px 3px 0 0}
+.cols-axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:4px}
+details.datatable{margin-top:10px} details.datatable summary{cursor:pointer;color:var(--link);font-size:.85rem;min-height:32px}
+details.notes summary{cursor:pointer;font-weight:600;min-height:32px}
+.tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.18);display:none;z-index:30;max-width:280px}
+.search{width:100%;max-width:340px;padding:10px 12px;margin:4px 0 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.site-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.hbar-fill,.col-fill{transition:width .4s ease,height .4s ease}}
+@media print{.bar,.skip,details.datatable{display:none}main{padding:0}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>Monitor — Regulariza e Mercado MZ</h1>
-  <p class="lead"><b>3</b> de <b>3</b> serviços responderam sem erro na última verificação.</p>
-  <p class="muted">Dados de 08/12/2026 11:44 (UTC).</p>
-</header>
-
-<section>
-  <h2>Estado dos serviços</h2>
-  <div class="card">
-    <div class='tablewrap'><table><thead><tr><th class=''>Componente</th><th class=''>Plataforma</th><th class=''>Resposta</th><th class='n'>Tempo (ms)</th></tr></thead><tbody><tr><td class=''>Regulariza — site</td><td class=''>Vercel</td><td class=''><span class='ok'>200 — no ar</span></td><td class='n'><span class=''>194</span></td></tr><tr><td class=''>Mercado MZ — site</td><td class=''>Vercel</td><td class=''><span class='ok'>200 — no ar</span></td><td class='n'><span class=''>168</span></td></tr><tr><td class=''>Mercado MZ — API</td><td class=''>Render (grátis, adormece)</td><td class=''><span class='ok'>200 — no ar</span></td><td class='n'><span class=''>440</span></td></tr></tbody></table></div>
-    <p class="muted">A API do Mercado MZ está no plano grátis da Render: adormece sem visitas e a primeira resposta pode demorar cerca de 31 segundos.</p>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="bar">
+  <div class="bar-in">
+    <nav aria-label="Secções">
+      <a href="#resumo">Resumo</a><a href="#estado">Estado e falhas</a><a href="#regulariza">Regulariza</a>
+      <a href="#mercado">Mercado MZ</a><a href="#visitantes">Visitantes</a><a href="#produtos">Produtos</a>
+    </nav>
+    <div class="controls" role="group" aria-label="Aparência">
+      <label for="theme">Tema</label>
+      <select id="theme">
+        <option value="auto">Automático</option><option value="light">Claro</option>
+        <option value="dark">Escuro</option><option value="contrast">Alto contraste</option>
+      </select>
+      <button id="cb" type="button" aria-pressed="false">Cores para daltonismo</button>
+      <span role="group" aria-label="Tamanho do texto">
+        <button id="fs-down" type="button" aria-label="Texto mais pequeno">A−</button>
+        <button id="fs-reset" type="button" aria-label="Tamanho normal do texto"><span id="fs-value">100%</span></button>
+        <button id="fs-up" type="button" aria-label="Texto maior">A+</button>
+      </span>
+    </div>
   </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<section id="resumo" aria-labelledby="h-resumo">
+  <h1 id="h-resumo">Monitor — Regulariza e Mercado MZ</h1>
+  <p class="lead">Todos os <strong>4</strong> componentes responderam sem erro na última verificação.</p>
+  <p class="muted">Última verificação: 08/12/2026 11:53 (UTC). Atualizado todos os dias às 08:05 (hora de Lisboa).</p>
+  
 </section>
 
-<section>
-  <div class="site-head"><h2>Regulariza</h2><a href="https://regulariza-self.vercel.app">regulariza-self.vercel.app</a></div>
+<section id="estado" aria-labelledby="h-estado">
+  <h2 id="h-estado">Estado e falhas</h2>
+  <div class="card">
+    <h3>Última verificação</h3>
+    <div class='tablewrap' tabindex='0' role='region' aria-label='Estado de cada componente'><table class='sortable'><caption class='sr-only'>Estado de cada componente</caption><thead><tr><th scope='col' class=''>Componente</th><th scope='col' class=''>Tipo</th><th scope='col' class=''>Estado</th><th scope='col' class=''>Tempo</th><th scope='col' class=''>Certificado HTTPS</th><th scope='col' class=''>Detalhe</th><th scope='col' class=''>Erro</th></tr></thead><tbody><tr><td class=''><strong>Regulariza — site</strong><br><span class='muted'>Vercel</span></td><td class=''>Site</td><td class=''><span class='badge ok'><span aria-hidden='true'>✓</span> No ar</span><br><span class='muted'>200</span></td><td class=''><span class=''>691 ms</span></td><td class=''><span class=''>51 dias</span></td><td class=''>—</td><td class=''>—</td></tr><tr><td class=''><strong>Regulariza — keep-alive</strong><br><span class='muted'>Vercel → Supabase</span></td><td class=''>API</td><td class=''><span class='badge ok'><span aria-hidden='true'>✓</span> No ar</span><br><span class='muted'>200</span></td><td class=''><span class=''>1,9 s</span></td><td class=''><span class=''>51 dias</span></td><td class=''>—</td><td class=''>—</td></tr><tr><td class=''><strong>Mercado MZ — site</strong><br><span class='muted'>Vercel</span></td><td class=''>Site</td><td class=''><span class='badge ok'><span aria-hidden='true'>✓</span> No ar</span><br><span class='muted'>200</span></td><td class=''><span class=''>147 ms</span></td><td class=''><span class=''>51 dias</span></td><td class=''>—</td><td class=''>—</td></tr><tr><td class=''><strong>Mercado MZ — API</strong><br><span class='muted'>Render (grátis, adormece)</span></td><td class=''>API</td><td class=''><span class='badge ok'><span aria-hidden='true'>✓</span> No ar</span><br><span class='muted'>200</span></td><td class=''><span class=''>390 ms</span></td><td class=''><span class=''>71 dias</span></td><td class=''>—</td><td class=''>—</td></tr></tbody></table></div>
+    <p class="muted">“Lento” = mais de 3 s. A API do Mercado MZ está no plano grátis da Render: adormece sem visitas e pode demorar cerca de 30 s a acordar. O certificado HTTPS fica vermelho a menos de 7 dias de expirar.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Disponibilidade (30 dias)</h3><div class='tablewrap' tabindex='0' role='region' aria-label='Disponibilidade por componente'><table class='sortable'><caption class='sr-only'>Disponibilidade por componente</caption><thead><tr><th scope='col' class=''>Componente</th><th scope='col' class='n'>No ar</th><th scope='col' class='n'>Verificações</th><th scope='col' class=''>Tempo médio</th><th scope='col' class=''>Última falha</th></tr></thead><tbody><tr><td class=''>Mercado MZ — API</td><td class='n'><span class='ok'>100,0 %</span></td><td class='n'>1</td><td class=''>390 ms</td><td class=''>Nenhuma</td></tr><tr><td class=''>Mercado MZ — site</td><td class='n'><span class='ok'>100,0 %</span></td><td class='n'>1</td><td class=''>147 ms</td><td class=''>Nenhuma</td></tr><tr><td class=''>Regulariza — keep-alive</td><td class='n'><span class='ok'>100,0 %</span></td><td class='n'>1</td><td class=''>1,9 s</td><td class=''>Nenhuma</td></tr><tr><td class=''>Regulariza — site</td><td class='n'><span class='ok'>100,0 %</span></td><td class='n'>1</td><td class=''>691 ms</td><td class=''>Nenhuma</td></tr></tbody></table></div></div>
+    <div class="card"><h3>Histórico de falhas</h3><p class='ok'><span aria-hidden='true'>✓</span> Nenhuma falha registada nos últimos 90 dias.</p></div>
+  </div>
+  
+</section>
+
+<section id="regulariza" aria-labelledby="h-reg">
+  <div class="site-head"><h2 id="h-reg">Regulariza</h2><a href="https://regulariza-self.vercel.app">regulariza-self.vercel.app</a></div>
   <div class="tiles">
     <div class='card tile'><span class='lbl'>Pedidos (total)</span><span class='num'>10</span><span class='note'>Todos de teste, criados a 2026-09-08</span></div>
     <div class='card tile'><span class='lbl'>Pedidos (30 dias)</span><span class='num'>—</span></div>
@@ -59,99 +137,172 @@ th.sortable::after { content:" ↕"; opacity:.4; } th[data-dir="asc"]::after { c
     <div class='card tile'><span class='lbl'>Avaliações</span><span class='num'>0</span></div>
     <div class='card tile'><span class='lbl'>Administradores</span><span class='num'>2</span></div>
   </div>
-  <div class="two">
+  <div class="grid2">
     
-    <div class="card"><h3>Pedidos por serviço</h3><svg viewBox='0 0 520 102' role='img' aria-label='Gráfico de barras' class='bars'><g><title>Onboarding: 8 casos</title><text x='162' y='12.0' dy='0.35em' text-anchor='end' class='lab'>Onboarding</text><rect x='170' y='0' width='300.0' height='24' rx='3'/><text x='476.0' y='12.0' dy='0.35em' class='val'>8</text></g><g><title>AIMA: 1 casos</title><text x='162' y='46.0' dy='0.35em' text-anchor='end' class='lab'>AIMA</text><rect x='170' y='34' width='37.5' height='24' rx='3'/><text x='213.5' y='46.0' dy='0.35em' class='val'>1</text></g><g><title>Atestado de residência: 1 casos</title><text x='162' y='80.0' dy='0.35em' text-anchor='end' class='lab'>Atestado de residência</text><rect x='170' y='68' width='37.5' height='24' rx='3'/><text x='213.5' y='80.0' dy='0.35em' class='val'>1</text></g></svg></div>
-    <div class="card"><h3>Casos por serviço e estado</h3>
-      <div class='tablewrap'><table><thead><tr><th class=''>Serviço</th><th class=''>Estado</th><th class='n'>Casos</th></tr></thead><tbody><tr><td class=''>Onboarding</td><td class=''>Checklist gerada</td><td class='n'>7</td></tr><tr><td class=''>Onboarding</td><td class=''>Entregue</td><td class='n'>1</td></tr><tr><td class=''>AIMA</td><td class=''>Entregue</td><td class='n'>1</td></tr><tr><td class=''>Atestado de residência</td><td class=''>Checklist gerada</td><td class='n'>1</td></tr></tbody></table></div>
+    <div class="card"><h3>Pedidos por serviço</h3><ul class='hbars' aria-label='Pedidos por serviço'><li class='hbar' tabindex='0' data-tip='Onboarding: 8 pedidos' aria-label='Onboarding: 8 pedidos'><span class='hbar-label'>Onboarding</span><span class='hbar-track'><span class='hbar-fill s0' style='width:100.0%'></span></span><span class='hbar-val'>8</span></li><li class='hbar' tabindex='0' data-tip='AIMA: 1 pedidos' aria-label='AIMA: 1 pedidos'><span class='hbar-label'>AIMA</span><span class='hbar-track'><span class='hbar-fill s0' style='width:12.5%'></span></span><span class='hbar-val'>1</span></li><li class='hbar' tabindex='0' data-tip='Atestado de residência: 1 pedidos' aria-label='Atestado de residência: 1 pedidos'><span class='hbar-label'>Atestado de residência</span><span class='hbar-track'><span class='hbar-fill s0' style='width:12.5%'></span></span><span class='hbar-val'>1</span></li></ul><details class='datatable'><summary>Ver os dados em tabela</summary><div class='tablewrap' tabindex='0' role='region' aria-label='Pedidos por serviço'><table class='sortable'><caption class='sr-only'>Pedidos por serviço</caption><thead><tr><th scope='col' class=''></th><th scope='col' class='n'>Pedidos</th></tr></thead><tbody><tr><td class=''>Onboarding</td><td class='n'>8</td></tr><tr><td class=''>AIMA</td><td class='n'>1</td></tr><tr><td class=''>Atestado de residência</td><td class='n'>1</td></tr></tbody></table></div></details></div>
+    <div class="card"><h3>Pedidos por serviço e estado</h3>
+      <div class='tablewrap' tabindex='0' role='region' aria-label='Pedidos por serviço e estado'><table class='sortable'><caption class='sr-only'>Pedidos por serviço e estado</caption><thead><tr><th scope='col' class=''>Serviço</th><th scope='col' class=''>Estado</th><th scope='col' class='n'>Pedidos</th></tr></thead><tbody><tr><td class=''>Onboarding</td><td class=''>Checklist gerada</td><td class='n'>7</td></tr><tr><td class=''>Onboarding</td><td class=''>Entregue</td><td class='n'>1</td></tr><tr><td class=''>AIMA</td><td class=''>Entregue</td><td class='n'>1</td></tr><tr><td class=''>Atestado de residência</td><td class=''>Checklist gerada</td><td class='n'>1</td></tr></tbody></table></div>
     </div>
+    
   </div>
+  <p class="muted">Os pedidos e pagamentos de 8 de setembro de 2026 são de teste. Pagamentos desligados (Stripe em modo de teste).</p>
 </section>
 
-<section>
-  <div class="site-head"><h2>Mercado MZ</h2><a href="https://web-iota-azure.vercel.app">web-iota-azure.vercel.app</a></div>
+<section id="mercado" aria-labelledby="h-mz">
+  <div class="site-head"><h2 id="h-mz">Mercado MZ</h2><a href="https://web-iota-azure.vercel.app">web-iota-azure.vercel.app</a></div>
   <div class="tiles">
+    <div class='card tile'><span class='lbl'>Utilizadores</span><span class='num'>—</span></div>
+    <div class='card tile'><span class='lbl'>Lojas</span><span class='num'>—</span></div>
     <div class='card tile'><span class='lbl'>Produtos ativos</span><span class='num'>13</span></div>
-    <div class='card tile'><span class='lbl'>Vendedores com produtos</span><span class='num'>2</span></div>
-    <div class='card tile'><span class='lbl'>Em destaque</span><span class='num'>0</span></div>
+    <div class='card tile'><span class='lbl'>Encomendas</span><span class='num'>—</span></div>
+    <div class='card tile'><span class='lbl'>Vendas pagas</span><span class='num'>—</span></div>
     <div class='card tile'><span class='lbl'>Avaliações</span><span class='num'>0</span></div>
     <div class='card tile'><span class='lbl'>Lojas verificadas</span><span class='num'>0</span></div>
   </div>
-  <div class="two">
-    <div class="card"><h3>Produtos por categoria</h3><svg viewBox='0 0 520 102' role='img' aria-label='Gráfico de barras' class='bars'><g><title>Serralharia: 8 produtos, preço médio 15 912 MT</title><text x='162' y='12.0' dy='0.35em' text-anchor='end' class='lab'>Serralharia</text><rect x='170' y='0' width='300.0' height='24' rx='3'/><text x='476.0' y='12.0' dy='0.35em' class='val'>8</text></g><g><title>Carpintaria: 4 produtos, preço médio 13 875 MT</title><text x='162' y='46.0' dy='0.35em' text-anchor='end' class='lab'>Carpintaria</text><rect x='170' y='34' width='150.0' height='24' rx='3'/><text x='326.0' y='46.0' dy='0.35em' class='val'>4</text></g><g><title>VOZ: 1 produtos, preço médio 15 000 MT</title><text x='162' y='80.0' dy='0.35em' text-anchor='end' class='lab'>VOZ</text><rect x='170' y='68' width='37.5' height='24' rx='3'/><text x='213.5' y='80.0' dy='0.35em' class='val'>1</text></g></svg></div>
-    <div class="card"><h3>Produtos no catálogo</h3>
-      <div class='tablewrap'><table id='produtos'><thead><tr><th class=''>Produto</th><th class=''>Categoria</th><th class='n'>Preço (MT)</th><th class=''>Criado</th></tr></thead><tbody><tr><td class=''>Marcelo Nelson Bape</td><td class=''>VOZ</td><td class='n'>15 000</td><td class=''>01/09/2026</td></tr><tr><td class=''>Bancos e mesa</td><td class=''>Carpintaria</td><td class='n'>13 000</td><td class=''>02/09/2026</td></tr><tr><td class=''>Bancos e mesa</td><td class=''>Carpintaria</td><td class='n'>13 000</td><td class=''>02/09/2026</td></tr><tr><td class=''>Cômoda</td><td class=''>Carpintaria</td><td class='n'>9 500</td><td class=''>02/09/2026</td></tr><tr><td class=''>Porta</td><td class=''>Carpintaria</td><td class='n'>20 000</td><td class=''>02/09/2026</td></tr><tr><td class=''>Mesinha de Centro</td><td class=''>Serralharia</td><td class='n'>6 500</td><td class=''>02/09/2026</td></tr><tr><td class=''>Mesa</td><td class=''>Serralharia</td><td class='n'>6 500</td><td class=''>02/09/2026</td></tr><tr><td class=''>Quiosque Metálico</td><td class=''>Serralharia</td><td class='n'>35 000</td><td class=''>02/09/2026</td></tr><tr><td class=''>Quiosque Metálico</td><td class=''>Serralharia</td><td class='n'>32 000</td><td class=''>02/09/2026</td></tr><tr><td class=''>Quiosque Metálico</td><td class=''>Serralharia</td><td class='n'>25 000</td><td class=''>02/09/2026</td></tr><tr><td class=''>Mesa de escritório</td><td class=''>Serralharia</td><td class='n'>7 800</td><td class=''>02/09/2026</td></tr><tr><td class=''>Mesinha de Centro</td><td class=''>Serralharia</td><td class='n'>6 500</td><td class=''>02/09/2026</td></tr><tr><td class=''>Mesa</td><td class=''>Serralharia</td><td class='n'>8 000</td><td class=''>01/09/2026</td></tr></tbody></table></div>
+  
+</section>
+
+<section id="visitantes" aria-labelledby="h-visitantes">
+  <h2 id="h-visitantes">Visitantes</h2>
+  <p class="muted">Os detalhes de visitantes aparecem quando MERCADO_DB_URL estiver preenchido em credentials.env. O Regulariza não regista visitas.</p>
+</section>
+
+<section id="produtos" aria-labelledby="h-prod">
+  <h2 id="h-prod">Produtos do Mercado MZ</h2>
+  <div class="grid2">
+    <div class="card"><h3>Por categoria</h3><ul class='hbars' aria-label='Produtos por categoria'><li class='hbar' tabindex='0' data-tip='Serralharia: 8 produtos' aria-label='Serralharia: 8 produtos'><span class='hbar-label'>Serralharia</span><span class='hbar-track'><span class='hbar-fill s1' style='width:100.0%'></span></span><span class='hbar-val'>8</span></li><li class='hbar' tabindex='0' data-tip='Carpintaria: 4 produtos' aria-label='Carpintaria: 4 produtos'><span class='hbar-label'>Carpintaria</span><span class='hbar-track'><span class='hbar-fill s1' style='width:50.0%'></span></span><span class='hbar-val'>4</span></li><li class='hbar' tabindex='0' data-tip='VOZ: 1 produtos' aria-label='VOZ: 1 produtos'><span class='hbar-label'>VOZ</span><span class='hbar-track'><span class='hbar-fill s1' style='width:12.5%'></span></span><span class='hbar-val'>1</span></li></ul><details class='datatable'><summary>Ver os dados em tabela</summary><div class='tablewrap' tabindex='0' role='region' aria-label='Produtos por categoria'><table class='sortable'><caption class='sr-only'>Produtos por categoria</caption><thead><tr><th scope='col' class=''></th><th scope='col' class='n'>Produtos</th></tr></thead><tbody><tr><td class=''>Serralharia</td><td class='n'>8</td></tr><tr><td class=''>Carpintaria</td><td class='n'>4</td></tr><tr><td class=''>VOZ</td><td class='n'>1</td></tr></tbody></table></div></details></div>
+    <div class="card">
+      <label for="procurar">Procurar produto ou categoria</label><br>
+      <input id="procurar" class="search" type="search" autocomplete="off" aria-describedby="procurar-n">
+      <p id="procurar-n" class="muted" aria-live="polite">13 produtos</p>
+      <div class='tablewrap' tabindex='0' role='region' aria-label='Produtos'><table id='tabela-produtos' class='sortable'><caption class='sr-only'>Produtos</caption><thead><tr><th scope='col' class=''>Produto</th><th scope='col' class=''>Categoria</th><th scope='col' class='n'>Preço (MT)</th><th scope='col' class='n'>Stock</th><th scope='col' class=''>Criado</th></tr></thead><tbody><tr><td class=''>Marcelo Nelson Bape</td><td class=''>VOZ</td><td class='n'>15 000</td><td class='n'>0</td><td class=''>01/09</td></tr><tr><td class=''>Bancos e mesa</td><td class=''>Carpintaria</td><td class='n'>13 000</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Bancos e mesa</td><td class=''>Carpintaria</td><td class='n'>13 000</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Cômoda</td><td class=''>Carpintaria</td><td class='n'>9 500</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Porta</td><td class=''>Carpintaria</td><td class='n'>20 000</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Mesinha de Centro</td><td class=''>Serralharia</td><td class='n'>6 500</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Mesa</td><td class=''>Serralharia</td><td class='n'>6 500</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Quiosque Metálico</td><td class=''>Serralharia</td><td class='n'>35 000</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Quiosque Metálico</td><td class=''>Serralharia</td><td class='n'>32 000</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Quiosque Metálico</td><td class=''>Serralharia</td><td class='n'>25 000</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Mesa de escritório</td><td class=''>Serralharia</td><td class='n'>7 800</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Mesinha de Centro</td><td class=''>Serralharia</td><td class='n'>6 500</td><td class='n'>1</td><td class=''>02/09</td></tr><tr><td class=''>Mesa</td><td class=''>Serralharia</td><td class='n'>8 000</td><td class='n'>1</td><td class=''>01/09</td></tr></tbody></table></div>
     </div>
   </div>
-  
-  <p class='muted'>Utilizadores, encomendas e visitas aparecem quando MERCADO_DB_URL estiver preenchido em credentials.env.</p>
 </section>
 
-<section>
-  <h2>Publicação e pagamentos</h2>
+<section id="publicacao" aria-labelledby="h-pub">
+  <h2 id="h-pub">Publicação</h2>
   <div class="card">
-    <div class='tablewrap'><table><thead><tr><th class=''>Site</th><th class=''>Última alteração</th><th class=''>O que mudou</th><th class=''>Pagamentos</th></tr></thead><tbody><tr><td class=''>Regulariza</td><td class=''>08/12/2026 11:25</td><td class=''>Merge pull request #6 from Bape-rgb/feat/admin-monitor</td><td class=''>Desligados (Stripe em teste)</td></tr><tr><td class=''>Mercado MZ</td><td class=''>02/09/2026 06:55</td><td class=''>Impedir categorias duplicadas — normalização no servidor + escolher em vez de escrever</td><td class=''>Desligados</td></tr></tbody></table></div>
+    <div class='tablewrap' tabindex='0' role='region' aria-label='Última alteração de cada site'><table class='sortable'><caption class='sr-only'>Última alteração de cada site</caption><thead><tr><th scope='col' class=''>Site</th><th scope='col' class=''>Última alteração (UTC)</th><th scope='col' class=''>O que mudou</th><th scope='col' class=''>Pagamentos</th></tr></thead><tbody><tr><td class=''>Regulariza</td><td class=''>08/12/2026 11:25</td><td class=''>Merge pull request #6 from Bape-rgb/feat/admin-monitor</td><td class=''>Desligados (Stripe em teste)</td></tr><tr><td class=''>Mercado MZ</td><td class=''>02/09/2026 06:55</td><td class=''>Impedir categorias duplicadas — normalização no servidor + escolher em vez de escrever</td><td class=''>Desligados</td></tr></tbody></table></div>
   </div>
+  <details class="notes card" style="margin-top:var(--gap)"><summary>Como usar este relatório</summary>
+    <ul>
+      <li>Passe o rato, toque ou use a tecla Tab sobre uma barra para ver o valor; as setas passam de barra em barra. “Ver os dados em tabela” mostra os números de cada gráfico.</li>
+      <li>Clique (ou Enter) no título de uma coluna para ordenar a tabela.</li>
+      <li>Tema, cores para daltonismo e tamanho do texto ficam guardados neste browser.</li>
+      <li>Os dados vêm das bases de dados (só leitura) e de pedidos a cada site. Não há dados pessoais: só contagens, nomes de produtos públicos e a localização aproximada das visitas.</li>
+    </ul>
+  </details>
 </section>
-
-<p class="muted">Gerado automaticamente por refresh.py e build_html.py. Os casos e pagamentos do Regulariza criados a 8 de setembro de 2026 são de teste.</p>
 </main>
-<div class="tip" id="tip"></div>
+<div class="tip" id="tip" aria-hidden="true"></div>
 <script>
 (() => {
-  // Tooltips on chart bars (the <title> text), also on touch.
+  const root = document.documentElement;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("monitor-prefs") || "{}"); } catch (_) {}
+  const prefs = Object.assign({theme: "auto", palette: "normal", fs: 16}, saved);
+  const apply = () => {
+    root.dataset.theme = prefs.theme;
+    if (prefs.palette === "cb") root.dataset.palette = "cb"; else delete root.dataset.palette;
+    root.style.setProperty("--fs", prefs.fs + "px");
+    try { localStorage.setItem("monitor-prefs", JSON.stringify(prefs)); } catch (_) {}
+    document.getElementById("theme").value = prefs.theme;
+    document.getElementById("cb").setAttribute("aria-pressed", String(prefs.palette === "cb"));
+    document.getElementById("fs-value").textContent = Math.round(prefs.fs / 16 * 100) + "%";
+  };
+  apply();
+  document.getElementById("theme").addEventListener("change", (ev) => { prefs.theme = ev.target.value; apply(); });
+  document.getElementById("cb").addEventListener("click", () => { prefs.palette = prefs.palette === "cb" ? "normal" : "cb"; apply(); });
+  document.getElementById("fs-down").addEventListener("click", () => { prefs.fs = Math.max(13, prefs.fs - 1); apply(); });
+  document.getElementById("fs-up").addEventListener("click", () => { prefs.fs = Math.min(24, prefs.fs + 1); apply(); });
+  document.getElementById("fs-reset").addEventListener("click", () => { prefs.fs = 16; apply(); });
+
+  // Tooltips: mouse, touch and keyboard focus (screen readers read aria-label instead).
   const tip = document.getElementById("tip");
-  document.querySelectorAll("svg.bars g").forEach((g) => {
-    const t = g.querySelector("title");
-    if (!t) return;
-    const text = t.textContent;
-    const show = (ev) => {
-      tip.textContent = text; tip.style.display = "block";
-      const x = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
-      tip.style.left = x + "px"; tip.style.top = (ev.clientY - 36) + "px";
-    };
-    g.addEventListener("pointermove", show);
-    g.addEventListener("pointerdown", show);
-    g.addEventListener("pointerleave", () => (tip.style.display = "none"));
+  const place = (x, y) => {
+    tip.style.left = Math.max(8, Math.min(x + 12, innerWidth - tip.offsetWidth - 8)) + "px";
+    tip.style.top = Math.max(8, y - tip.offsetHeight - 10) + "px";
+  };
+  document.querySelectorAll("[data-tip]").forEach((el) => {
+    const show = (x, y) => { tip.textContent = el.dataset.tip; tip.style.display = "block"; place(x, y); };
+    el.addEventListener("pointermove", (ev) => show(ev.clientX, ev.clientY));
+    el.addEventListener("pointerdown", (ev) => show(ev.clientX, ev.clientY));
+    el.addEventListener("pointerleave", () => (tip.style.display = "none"));
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); show(r.left + r.width / 2, r.top); });
+    el.addEventListener("blur", () => (tip.style.display = "none"));
+  });
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape") tip.style.display = "none"; });
+  addEventListener("scroll", () => (tip.style.display = "none"), { passive: true });
+
+  // Arrow keys move between bars/columns of the same chart.
+  document.querySelectorAll(".hbars, .cols").forEach((group) => {
+    group.addEventListener("keydown", (ev) => {
+      const items = [...group.querySelectorAll("[tabindex='0']")];
+      const i = items.indexOf(document.activeElement);
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+      if (i < 0 || !step) return;
+      ev.preventDefault();
+      items[(i + step + items.length) % items.length].focus();
+    });
   });
 
-  // Click a column header to sort a table.
+  // Sortable tables: a button in each header (keyboard and screen readers).
   const val = (td) => {
     const raw = td.textContent.trim();
-    const num = raw.replace(/\s/g, "").replace(/[€MT]/g, "").replace(",", ".");
-    if (/^-?\d+(\.\d+)?$/.test(num)) return parseFloat(num);
-    const d = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
-    return d ? d[3] + d[2] + d[1] + raw.slice(10) : raw.toLowerCase();
+    const d = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}:\d{2}))?/);
+    if (d) return d[3] + d[2] + d[1] + (d[4] || "");
+    const numTxt = raw.replace(/\s/g, "").replace(/[€%a-zA-Z·]+.*$/g, "").replace(",", ".");
+    if (/^-?\d+(\.\d+)?$/.test(numTxt)) return parseFloat(numTxt);
+    return raw.toLowerCase();
   };
-  document.querySelectorAll("table").forEach((table) => {
-    table.querySelectorAll("th").forEach((th, i) => {
-      th.classList.add("sortable");
-      th.addEventListener("click", () => {
-        const dir = th.dataset.dir === "asc" ? "desc" : "asc";
-        table.querySelectorAll("th").forEach((x) => delete x.dataset.dir);
-        th.dataset.dir = dir;
+  document.querySelectorAll("table.sortable").forEach((table) => {
+    const ths = [...table.querySelectorAll("thead th")];
+    ths.forEach((th, i) => {
+      const label = th.textContent;
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label;
+      b.setAttribute("aria-label", label ? "Ordenar por " + label : "Ordenar");
+      th.textContent = ""; th.appendChild(b);
+      b.addEventListener("click", () => {
+        const dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+        ths.forEach((x) => x.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", dir);
         const body = table.tBodies[0];
-        [...body.rows]
-          .sort((a, b) => {
-            const x = val(a.cells[i]), y = val(b.cells[i]);
-            return (x > y ? 1 : x < y ? -1 : 0) * (dir === "asc" ? 1 : -1);
-          })
-          .forEach((r) => body.appendChild(r));
+        [...body.rows].sort((a, c) => {
+          const x = val(a.cells[i]), y = val(c.cells[i]);
+          if (typeof x !== typeof y) return (typeof x === "number" ? -1 : 1) * (dir === "ascending" ? 1 : -1);
+          return (x > y ? 1 : x < y ? -1 : 0) * (dir === "ascending" ? 1 : -1);
+        }).forEach((r) => body.appendChild(r));
       });
     });
   });
 
-  // Search box above the product list.
-  const products = document.getElementById("produtos");
-  if (products) {
-    const box = document.createElement("input");
-    box.type = "search"; box.className = "search"; box.placeholder = "Procurar produto ou categoria…";
-    box.setAttribute("aria-label", "Procurar produto");
-    products.parentNode.insertBefore(box, products);
+  // Product search.
+  const products = document.getElementById("tabela-produtos");
+  const box = document.getElementById("procurar");
+  if (products && box) {
+    const count = document.getElementById("procurar-n");
     box.addEventListener("input", () => {
       const q = box.value.trim().toLowerCase();
-      products.querySelectorAll("tbody tr").forEach((r) => (r.hidden = q && !r.textContent.toLowerCase().includes(q)));
+      let shown = 0;
+      products.querySelectorAll("tbody tr").forEach((r) => {
+        const hit = !q || r.textContent.toLowerCase().includes(q);
+        r.hidden = !hit; shown += hit ? 1 : 0;
+      });
+      count.textContent = shown + (shown === 1 ? " produto" : " produtos");
     });
+  }
+
+  // Mark the section in view in the menu.
+  const links = [...document.querySelectorAll(".bar nav a")];
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.hash === "#" + en.target.id)));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
   }
 })();
 </script>
